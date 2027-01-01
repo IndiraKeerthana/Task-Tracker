@@ -28,11 +28,20 @@ public class TaskTracker {
         }
         System.out.println();
     }
+    private static int readTaskIndex() {
+        try {
+            int value = Integer.parseInt(scanner.nextLine().trim());
+            return value > 0 ? value - 1 : -1;
+        } catch (NumberFormatException ex) {
+            return -1;
+        }
+    }
     //complete task
     public static void completeTask() {
         viewTasks();
+        if (tasks.isEmpty()) return;
         System.out.print("Enter task number to mark as complete: ");
-        int index = Integer.parseInt(scanner.nextLine()) - 1;
+        int index = readTaskIndex();
         if (index >= 0 && index < tasks.size()) {
             tasks.get(index).markComplete();
             System.out.println("Task marked as complete!\n");
@@ -43,8 +52,9 @@ public class TaskTracker {
     //delete task
     public static void deleteTask() {
         viewTasks();
+        if (tasks.isEmpty()) return;
         System.out.print("Enter task number to delete: ");
-        int index = Integer.parseInt(scanner.nextLine()) - 1;
+        int index = readTaskIndex();
 
         if (index >= 0 && index < tasks.size()) {
             tasks.remove(index);
@@ -78,4 +88,3 @@ public class TaskTracker {
 }
 
 }
-
